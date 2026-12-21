@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use TRIAD-Neuro, please cite the repository and the specific version or commit."
+title: "TRIAD-Neuro"
+type: software
+authors:
+  - family-names: "Demir Ünal"
+    given-names: "Esra"
+    orcid: "https://orcid.org/0000-0002-1752-9619"
+repository-code: "https://github.com/esra426/triad-neuro"
+license: "BSD-3-Clause"
+version: "0.1.0"
