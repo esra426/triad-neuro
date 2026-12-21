@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triad-neuro"
+version = "0.1.0"
+description = "Reproducible resting-state EEG and photic-driving analysis workflows built around MNE-Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "TRIAD-Neuro contributors" }
+]
+dependencies = [
+  "mne>=1.7",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0"
+]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: BSD License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Medical Science Apps."
+]
+
+[project.optional-dependencies]
+bids = ["mne-bids>=0.15"]
+report = ["jinja2>=3.1"]
+dev = ["pytest>=8.0", "ruff>=0.5", "mne-bids>=0.15"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
