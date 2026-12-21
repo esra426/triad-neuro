@@ -1,8 +1,17 @@
 # TRIAD-Neuro
 
-**An open-source MNE-Python workflow for reproducible resting-state EEG and photic-driving analysis.**
+[![CI](https://github.com/esra426/triad-neuro/actions/workflows/ci.yml/badge.svg)](https://github.com/esra426/triad-neuro/actions/workflows/ci.yml)
 
-TRIAD-Neuro is an early-stage research software project intended to make selected EEG preprocessing, quality-control, spectral-feature extraction, and photic-driving response measurements more transparent and reproducible.
+**An open, ground-truth-validated MNE-Python toolbox for standardised photic-driving quantification in clinical EEG.**
+
+Intermittent photic stimulation (IPS) is recorded in almost every clinical EEG, yet the photic-driving response is still reported visually. TRIAD-Neuro makes it measurable in the same way in every laboratory. The name reflects the three signals in one routine, task-free recording: resting EEG, photic response and ocular (EOG) activity.
+
+## What is new
+
+1. **A formal, versioned PDRI specification** with a reference implementation ([docs/PDRI_SPEC.md](docs/PDRI_SPEC.md)).
+2. **A vendor-agnostic IPS event harmoniser** that turns free-text photic annotations or a trigger channel into one standard events table.
+3. **A ground-truth simulation benchmark** with known responses, so every estimator is checked quantitatively.
+4. **BIDS-derivatives outputs** with full parameter provenance and an exclusion log.
 
 The project is being designed around [MNE-Python](https://mne.tools/) and, where appropriate, [MNE-BIDS](https://mne.tools/mne-bids/). It is not a diagnostic system and is not intended to provide clinical decision support.
 
@@ -33,7 +42,37 @@ Its implementation will document the spectral estimator, frequency tolerance, an
 
 ## Development status
 
-**Status: project scaffold / design stage.** The analysis pipeline, API, validation datasets, and report format are not yet implemented. Planned features are not yet available as working functionality.
+**Status: pre-alpha (v0.1.0).**
+
+| Component | Status |
+| --- | --- |
+| IPS event harmoniser (annotations, stimulation channel, matched baselines) | Implemented, tested |
+| PDRI computation with refusals and harmonics | Implemented, tested |
+| Simulation benchmark | Implemented, tested |
+| Block-wise pipeline and BIDS-derivatives TSV/JSON export | Implemented, tested |
+| MNE `Raw` / EEG-BIDS readers and quality control | Planned |
+| Resting spectral features (band power, alpha peak, reactivity) | Planned |
+| HTML report, Sphinx documentation | Planned |
+| EOG blink features | Planned (secondary) |
+
+Validation so far is technical, on simulated data. No clinical validation has been done.
+
+## Quick start
+
+```bash
+python examples/simulate_pdri.py
+```
+
+```python
+from triad_neuro import from_annotations, analyze_photic, write_derivatives
+
+events = from_annotations(raw.annotations.onset, raw.annotations.duration,
+                          raw.annotations.description)
+picks = ["O1", "Oz", "O2"]
+table, provenance = analyze_photic(raw.get_data(picks=picks), raw.info["sfreq"],
+                                   events, picks)
+write_derivatives(table, provenance, "derivatives", subject="01")
+```
 
 ## Installation
 
@@ -48,9 +87,10 @@ python -m pip install -e ".[dev]"
 ## Current repository layout
 
 ```text
-src/triad_neuro/   Python package
+src/triad_neuro/   Python package (events, pdri, simulate, pipeline)
 tests/             Automated tests
-docs/              Design and user documentation (planned)
+examples/          Runnable examples
+docs/              PDRI specification and design notes
 ```
 
 ## Contributing

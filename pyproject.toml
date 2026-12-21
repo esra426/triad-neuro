@@ -5,11 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "triad-neuro"
 version = "0.1.0"
-description = "Reproducible resting-state EEG and photic-driving analysis workflows built around MNE-Python."
+description = "Standardised, ground-truth-validated photic-driving and resting-state EEG analysis built around MNE-Python."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [
+  { name = "Esra Demir Ünal" },
   { name = "TRIAD-Neuro contributors" }
 ]
 dependencies = [
@@ -33,7 +34,7 @@ classifiers = [
 [project.optional-dependencies]
 bids = ["mne-bids>=0.15"]
 report = ["jinja2>=3.1"]
-dev = ["pytest>=8.0", "ruff>=0.5", "mne-bids>=0.15"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.5", "mne-bids>=0.15"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -43,3 +44,14 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[project.urls]
+Repository = "https://github.com/esra426/triad-neuro"
+Issues = "https://github.com/esra426/triad-neuro/issues"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
